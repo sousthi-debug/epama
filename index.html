@@ -1,0 +1,3814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consolidador Anual de Aula-Atividade — EPAMA</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-green: #059669;
+      --accent-green-bg: #ecfdf5;
+      --accent-green-border: #a7f3d0;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fef2f2;
+      --accent-red-border: #fecaca;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Botões táteis */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      transition: transform 0.07s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input, select {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 7px 10px;
+      font-size: 0.875rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 1px;
+    }
+
+    /* Cabeçalho Principal */
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #dbeafe;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #bfdbfe;
+      margin-top: 2px;
+    }
+
+    .config-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .config-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #dbeafe;
+    }
+
+    .config-field select {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #3b82f6;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+    }
+
+    .btn-amber:hover {
+      background: #fbbf24;
+    }
+
+    /* Barra de Pasta Local */
+    .storage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .storage-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .status-dot.connected {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    .storage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-green {
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+    }
+
+    .btn-green:hover {
+      background: #047857;
+    }
+
+    .btn-blue-outline {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #60a5fa;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+    }
+
+    .btn-blue-outline:hover {
+      background: #2563eb;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Corpo Principal */
+    .main-content {
+      flex: 1;
+      padding: 18px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      padding: 16px 18px;
+    }
+
+    /* Barra do Professor */
+    .teacher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .teacher-select-group {
+      flex: 1 1 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    .teacher-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .teacher-controls-row select {
+      flex: 1 1 240px;
+      font-weight: 700;
+      background: var(--bg-muted);
+      padding: 9px 12px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-muted);
+      color: var(--text-main);
+      border-color: var(--border);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-danger-soft {
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+      border-color: var(--accent-red-border);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fee2e2;
+    }
+
+    .teacher-meta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+      background: var(--bg-muted);
+    }
+
+    .pill-blue {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .pill-green {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border-color: var(--accent-green-border);
+    }
+
+    /* Abas Mensais + Anual */
+    .tabs-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tab-btn {
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .tab-badge.has-data {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .tab-btn-annual {
+      margin-left: auto;
+      background: var(--accent-green-bg);
+      color: #065f46;
+      border-color: var(--accent-green-border);
+      padding: 8px 15px;
+    }
+
+    .tab-btn-annual:hover {
+      background: #d1fae5;
+    }
+
+    .tab-btn-annual.active {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    /* Barra de Semanas Letivas */
+    .weeks-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .weeks-info-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .weeks-info-sub {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    .weeks-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .stepper-group button {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .stepper-group button:hover {
+      background: #e2e8f0;
+    }
+
+    .stepper-group input {
+      width: 62px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--primary);
+      padding: 4px;
+    }
+
+    .btn-chip {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 6px 10px;
+    }
+
+    .btn-chip:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-chip-amber {
+      background: var(--accent-amber-bg);
+      border-color: var(--accent-amber-border);
+      color: #92400e;
+    }
+
+    .btn-chip-amber:hover {
+      background: #fef3c7;
+    }
+
+    /* Cards de KPI Triplos */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.amber {
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .kpi-card.blue {
+      border-left: 4px solid var(--primary);
+    }
+
+    .kpi-card.green {
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .kpi-card.red {
+      border-left: 4px solid var(--accent-red);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    .kpi-main {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .kpi-units {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .unit-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+    }
+
+    /* Gráfico Centralizado */
+    .chart-section {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .chart-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Grade Mensal (Painel Tátil + Tabela) */
+    .monthly-workspace {
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .monthly-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .entry-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .panel-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .panel-sub {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+    }
+
+    .control-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .weekday-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .day-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 74px 1fr 1fr;
+      gap: 6px;
+    }
+
+    .day-btn-row input {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 6px;
+    }
+
+    .btn-tactile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .btn-tactile:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-tactile-blue {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .btn-tactile-blue:hover {
+      background: #dbeafe;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 460px) {
+      .time-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .time-input-big {
+      width: 100%;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+    }
+
+    .time-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .preset-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .preset-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .btn-green-soft {
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green-border);
+      color: #065f46;
+      padding: 7px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .btn-green-soft:hover {
+      background: #d1fae5;
+    }
+
+    .preview-box {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .preview-box.invalid {
+      background: var(--accent-red-bg);
+      border-color: var(--accent-red-border);
+      color: var(--accent-red);
+    }
+
+    .btn-submit-big {
+      width: 100%;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-submit-big:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Tabelas */
+    .table-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .table-header-bar {
+      padding: 14px 18px;
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 11px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    tfoot td {
+      background: #f1f5f9;
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--accent-green-bg);
+      color: #065f46;
+      border: 1px solid var(--accent-green-border);
+    }
+
+    .badge-deficit {
+      background: var(--accent-red-bg);
+      color: #991b1b;
+      border: 1px solid var(--accent-red-border);
+    }
+
+    .badge-empty {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-icon-del {
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+      border: 1px solid var(--accent-red-border);
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    .btn-icon-del:hover {
+      background: #fee2e2;
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-box.wide {
+      max-width: 680px;
+    }
+
+    .modal-head {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: transparent;
+      color: #dbeafe;
+      font-size: 1.2rem;
+      padding: 2px 6px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .calendar-grid-12 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .cal-month-item {
+      background: var(--bg-muted);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid #3b82f6;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.success {
+      border-left-color: #10b981;
+    }
+
+    .toast.error {
+      border-left-color: #ef4444;
+    }
+
+    /* Elementos Exclusivos de Impressão A4 */
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .main-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+        gap: 12px !important;
+      }
+
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 12px !important;
+      }
+
+      .monthly-workspace {
+        display: block !important;
+      }
+
+      .print-center-chart {
+        margin: 16px auto !important;
+        width: 88% !important;
+        max-width: 680px !important;
+        text-align: center !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-header-box {
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+
+      .print-header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .print-teacher-meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9pt;
+      }
+
+      .print-signatures {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        margin-top: 34px;
+        text-align: center;
+        font-size: 9.5pt;
+        break-inside: avoid;
+      }
+
+      .sign-line {
+        border-top: 1px solid #0f172a;
+        padding-top: 6px;
+        font-weight: 700;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO SUPERIOR (Oculto na impressão) -->
+  <header class="app-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">
+              Consolidador Anual de Aula-Atividade
+              <span class="brand-badge">12 Folhas + Anual</span>
+            </div>
+            <div class="brand-sub">
+              Escola Professora Antônia Marinho Apolinário (EPAMA) • Controle Mensal e Anual de Hora-Atividade
+            </div>
+          </div>
+        </div>
+
+        <!-- Parâmetros da Escola -->
+        <div class="config-bar">
+          <div class="config-field">
+            <label for="cfgYear">Ano Letivo:</label>
+            <select id="cfgYear">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+
+          <div class="config-field">
+            <label for="cfgLessonDuration">Hora-Aula:</label>
+            <select id="cfgLessonDuration">
+              <option value="45">45 min</option>
+              <option value="50" selected>50 min</option>
+              <option value="60">60 min</option>
+            </select>
+          </div>
+
+          <div class="config-field">
+            <label for="cfgActivityPercent">Percentual:</label>
+            <select id="cfgActivityPercent">
+              <option value="33.3333" selected>33,33% (1/3 Lei)</option>
+              <option value="25">25,00% (1/4)</option>
+              <option value="20">20,00% (1/5)</option>
+              <option value="40">40,00%</option>
+            </select>
+          </div>
+
+          <button type="button" id="btnOpenCalendarModal" class="btn-amber">
+            Calendário (12 Meses)
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Salvamento em Pasta / Arquivo Local -->
+      <div class="storage-bar">
+        <div class="storage-status">
+          <span id="folderStatusDot" class="status-dot"></span>
+          <span><strong>Armazenamento:</strong> <span id="folderStatusText">Salvo localmente no navegador</span></span>
+        </div>
+
+        <div class="storage-actions">
+          <button type="button" id="btnChooseFolder" class="btn-green">
+            Escolher Pasta
+          </button>
+          <button type="button" id="btnSaveNow" class="btn-blue-outline">
+            Salvar Agora
+          </button>
+          <button type="button" id="btnOpenBackup" class="btn-glass">
+            Abrir Backup (.json)
+          </button>
+          <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CABEÇALHO EXCLUSIVO PARA IMPRESSÃO A4 -->
+  <div class="print-only container print-header-box">
+    <div class="print-header-top">
+      <div>
+        <div style="font-size: 8.5pt; font-weight: 700; text-transform: uppercase; color: #475569;">
+          Escola Professora Antônia Marinho Apolinário (EPAMA)
+        </div>
+        <h1 id="printDocTitle" style="font-size: 14pt; font-weight: 800; margin-top: 2px;">
+          Folha de Registro de Aula-Atividade
+        </h1>
+        <div id="printDocSubtitle" style="font-size: 9pt; color: #475569;">
+          Apuração Mensal Detalhada
+        </div>
+      </div>
+      <div id="printEmitDate" style="font-size: 8.5pt; color: #475569; text-align: right;"></div>
+    </div>
+    <div id="printTeacherDetails" class="print-teacher-meta"></div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container main-content">
+
+    <!-- SELETOR DE PROFESSOR E JORNADA (Oculto na impressão) -->
+    <section class="card no-print">
+      <div class="teacher-bar">
+        <div class="teacher-select-group">
+          <label for="teacherSelect" class="field-label">Professor(a) Ativo(a)</label>
+          <div class="teacher-controls-row">
+            <select id="teacherSelect"></select>
+            <button type="button" id="btnNewTeacher" class="btn-primary">+ Novo Professor</button>
+            <button type="button" id="btnEditTeacher" class="btn-secondary">Editar</button>
+            <button type="button" id="btnRemoveTeacher" class="btn-danger-soft">Remover</button>
+            <button type="button" id="btnDownloadTeacherTemplate" class="btn-secondary" title="Baixar planilha modelo CSV com cabeçalhos em português">Baixar Modelo (CSV)</button>
+            <button type="button" id="btnImportTeachersCsv" class="btn-green" title="Importar professores e horários a partir de planilha CSV">Importar Professores (CSV)</button>
+            <input type="file" id="csvTeacherFileInput" accept=".csv,text/csv" class="hidden" />
+          </div>
+        </div>
+
+        <div class="teacher-meta-group">
+          <div class="pill">
+            <label for="quickWorkloadSelect" style="font-size: 0.76rem; color: #475569;">Carga Horária:</label>
+            <select id="quickWorkloadSelect" style="border: none; background: transparent; padding: 2px 4px; font-weight: 800; color: #1e3a8a;">
+              <option value="12">12h/sem</option>
+              <option value="16">16h/sem</option>
+              <option value="20">20h/sem (100h)</option>
+              <option value="24">24h/sem (120h)</option>
+              <option value="25">25h/sem</option>
+              <option value="30">30h/sem (150h)</option>
+              <option value="32">32h/sem</option>
+              <option value="40">40h/sem (200h)</option>
+            </select>
+          </div>
+          <div id="teacherTargetBadges" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO DAS 12 ABAS MENSAIS + ABA ANUAL (Oculta na impressão) -->
+    <nav id="tabsNav" class="tabs-nav no-print" aria-label="Folhas Mensais e Consolidado Anual"></nav>
+
+    <!-- VISÃO MENSAL (JAN a DEZ) -->
+    <div id="monthlyView" style="display: flex; flex-direction: column; gap: 16px;">
+
+      <!-- Barra de Controle Rápido das Semanas Letivas do Mês (Oculta na impressão) -->
+      <section class="card no-print">
+        <div class="weeks-bar">
+          <div>
+            <div id="monthWeeksHeading" class="weeks-info-title">
+              Semanas Letivas em Janeiro: 4,5 semanas
+            </div>
+            <div class="weeks-info-sub">
+              Ajuste conforme recesso escolar, férias ou feriados do mês (Julho inicia com 2,0 semanas por padrão)
+            </div>
+          </div>
+
+          <div class="weeks-controls">
+            <div class="stepper-group">
+              <button type="button" id="btnWeeksMinus" title="Reduzir 0,5 semana">-0,5</button>
+              <input type="number" id="inputMonthWeeks" step="0.5" min="0" max="6" value="4.5" aria-label="Semanas letivas do mês" class="tabular" />
+              <button type="button" id="btnWeeksPlus" title="Aumentar 0,5 semana">+0,5</button>
+            </div>
+
+            <button type="button" data-preset-weeks="2" class="btn-chip btn-chip-amber">2 sem. Recesso</button>
+            <button type="button" data-preset-weeks="4" class="btn-chip">4 sem.</button>
+            <button type="button" data-preset-weeks="4.5" class="btn-chip">4,5 sem.</button>
+            <button type="button" data-preset-weeks="5" class="btn-chip">5 sem.</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards de KPI Triplos do Mês -->
+      <section id="monthKpiGrid" class="kpi-grid"></section>
+
+      <!-- Gráfico Mensal Centralizado (Meta vs. Efetivamente Realizado vs. Déficit) -->
+      <section class="card chart-section print-center-chart">
+        <div class="chart-header">
+          <div style="text-align: left;">
+            <h2 id="monthChartTitle" class="chart-title">
+              Comparativo Mensal: Meta vs. Efetivamente Realizado vs. Déficit
+            </h2>
+            <div id="monthChartSubtitle" class="chart-subtitle">
+              Apuração simultânea em Aulas, Horas-Relógio e Minutos
+            </div>
+          </div>
+          <div class="legend-group">
+            <span class="legend-item"><span class="legend-swatch" style="background: #d97706;"></span>Meta</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #1e3a8a;"></span>Realizado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #dc2626;"></span>Déficit</span>
+          </div>
+        </div>
+        <div id="monthSvgContainer" class="chart-canvas-wrap"></div>
+      </section>
+
+      <!-- Área de Trabalho Mensal: Painel Tátil (Esquerda) + Tabela de Registros (Direita) -->
+      <div class="monthly-workspace">
+
+        <!-- Painel Tátil de Entrada Rápida (Oculto na impressão) -->
+        <section class="card entry-panel no-print">
+          <div class="panel-header">
+            <h2 id="entryFormTitle" class="panel-title">Registrar Aula-Atividade — Janeiro</h2>
+            <div class="panel-sub">Use os botões táteis abaixo ou pressione <strong>Enter</strong> para lançar</div>
+          </div>
+
+          <!-- Dia do Mês -->
+          <div class="control-box">
+            <div class="control-box-top">
+              <label for="inputDay" class="field-label">Dia do Mês (1 a 31)</label>
+              <span id="weekdayBadge" class="weekday-pill">Terça-feira</span>
+            </div>
+            <div class="day-btn-row">
+              <button type="button" id="btnDayMinus" class="btn-tactile">-1d</button>
+              <input type="number" id="inputDay" min="1" max="31" value="6" class="tabular" />
+              <button type="button" id="btnDayPlus" class="btn-tactile">+1d</button>
+              <button type="button" id="btnDayPlus7" class="btn-tactile-blue" title="Avançar 1 semana (+7 dias)">+7d</button>
+            </div>
+          </div>
+
+          <!-- Horários de Entrada e Saída -->
+          <div class="time-grid">
+            <!-- Entrada -->
+            <div class="control-box">
+              <div class="control-box-top">
+                <span class="field-label">Entrada</span>
+                <span style="font-size: 0.7rem; color: #64748b;">Início</span>
+              </div>
+              <input type="time" id="inputStartTime" value="07:30" class="time-input-big tabular" />
+              <div class="time-pad">
+                <button type="button" data-target="start" data-delta="-60" class="btn-tactile">-1h</button>
+                <button type="button" data-target="start" data-delta="-5" class="btn-tactile">-5m</button>
+                <button type="button" data-target="start" data-delta="-1" class="btn-tactile">-1m</button>
+                <button type="button" data-target="start" data-delta="60" class="btn-tactile-blue">+1h</button>
+                <button type="button" data-target="start" data-delta="5" class="btn-tactile-blue">+5m</button>
+                <button type="button" data-target="start" data-delta="1" class="btn-tactile-blue">+1m</button>
+              </div>
+            </div>
+
+            <!-- Saída -->
+            <div class="control-box">
+              <div class="control-box-top">
+                <span class="field-label">Saída</span>
+                <span style="font-size: 0.7rem; color: #64748b;">Término</span>
+              </div>
+              <input type="time" id="inputEndTime" value="10:00" class="time-input-big tabular" />
+              <div class="time-pad">
+                <button type="button" data-target="end" data-delta="-60" class="btn-tactile">-1h</button>
+                <button type="button" data-target="end" data-delta="-5" class="btn-tactile">-5m</button>
+                <button type="button" data-target="end" data-delta="-1" class="btn-tactile">-1m</button>
+                <button type="button" data-target="end" data-delta="60" class="btn-tactile-blue">+1h</button>
+                <button type="button" data-target="end" data-delta="5" class="btn-tactile-blue">+5m</button>
+                <button type="button" data-target="end" data-delta="1" class="btn-tactile-blue">+1m</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Turno Rápido -->
+          <div style="display: flex; flex-direction: column; gap: 5px;">
+            <span class="field-label">Turno Rápido (Horário de Entrada):</span>
+            <div class="preset-grid-6">
+              <button type="button" data-start-preset="07:00" class="btn-tactile tabular">07:00</button>
+              <button type="button" data-start-preset="07:30" class="btn-tactile tabular">07:30</button>
+              <button type="button" data-start-preset="13:00" class="btn-tactile tabular">13:00</button>
+              <button type="button" data-start-preset="13:30" class="btn-tactile tabular">13:30</button>
+              <button type="button" data-start-preset="18:30" class="btn-tactile tabular">18:30</button>
+              <button type="button" data-start-preset="19:00" class="btn-tactile tabular">19:00</button>
+            </div>
+          </div>
+
+          <!-- Duração Automática -->
+          <div style="display: flex; flex-direction: column; gap: 5px;">
+            <span class="field-label">Duração Automática (Calcular Saída a partir da Entrada):</span>
+            <div class="preset-grid-4">
+              <button type="button" data-lessons-preset="1" class="btn-green-soft">+1 aula</button>
+              <button type="button" data-lessons-preset="2" class="btn-green-soft">+2 aulas</button>
+              <button type="button" data-lessons-preset="3" class="btn-green-soft">+3 aulas</button>
+              <button type="button" data-lessons-preset="4" class="btn-green-soft">+4 aulas</button>
+            </div>
+          </div>
+
+          <!-- Prévia em Tempo Real -->
+          <div id="liveSessionPreview" class="preview-box tabular"></div>
+
+          <!-- Botão Principal -->
+          <button type="button" id="btnRegisterEntry" class="btn-submit-big">
+            Registrar Aula-Atividade (Enter)
+          </button>
+        </section>
+
+        <!-- Tabela de Lançamentos da Folha Mensal -->
+        <section class="card table-card">
+          <div class="table-header-bar">
+            <div>
+              <h2 id="monthTableTitle" style="font-size: 0.96rem; font-weight: 800;">
+                Folha de Registro — Janeiro/2026
+              </h2>
+              <div id="monthTableSub" style="font-size: 0.75rem; color: #64748b;">
+                Registros lançados na folha do mês
+              </div>
+            </div>
+            <button type="button" id="btnPrintMonth" class="btn-primary no-print">
+              Imprimir Folha do Mês
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data / Dia</th>
+                  <th>Entrada</th>
+                  <th>Saída</th>
+                  <th>Minutos</th>
+                  <th>Horas-Relógio</th>
+                  <th>Qtd. Aulas</th>
+                  <th class="no-print" style="text-align: right;">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="monthEntriesBody"></tbody>
+              <tfoot id="monthEntriesFoot"></tfoot>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VISÃO CONSOLIDADA ANUAL (ABA ANUAL) -->
+    <div id="annualView" class="hidden" style="display: flex; flex-direction: column; gap: 16px;">
+
+      <!-- Barra de Ações Anuais (Oculta na impressão) -->
+      <section class="card no-print">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div>
+            <h2 id="annualHeading" style="font-size: 1rem; font-weight: 800;">
+              Consolidado Anual (12 Meses) — 2026
+            </h2>
+            <div style="font-size: 0.76rem; color: #64748b;">
+              Apuração anual consolidada considerando as semanas letivas configuradas para cada mês
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" id="btnExportCsv" class="btn-green">
+              Exportar CSV (Excel)
+            </button>
+            <button type="button" id="btnPrintAnnual" class="btn-primary">
+              Imprimir Consolidado Anual
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards de KPI Anuais Triplos -->
+      <section id="annualKpiGrid" class="kpi-grid"></section>
+
+      <!-- Gráfico Agrupado Anual (12 Meses) -->
+      <section class="card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">
+              Consolidado Gráfico Anual (Jan–Dez): Meta vs. Efetivamente Realizado vs. Déficit
+            </h3>
+            <div class="chart-subtitle">
+              Comparação mensal em aulas-atividade considerando as semanas letivas de cada folha
+            </div>
+          </div>
+          <div class="legend-group">
+            <span class="legend-item"><span class="legend-swatch" style="background: #d97706;"></span>Meta</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #1e3a8a;"></span>Realizado</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: #dc2626;"></span>Déficit</span>
+          </div>
+        </div>
+        <div id="annualSvgContainer" class="chart-canvas-wrap"></div>
+      </section>
+
+      <!-- Tabela Consolidada dos 12 Meses -->
+      <section class="card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês (Folha)</th>
+                <th>Sem.</th>
+                <th>Sessões</th>
+                <th>Minutos</th>
+                <th>Horas-Relógio</th>
+                <th>Aulas Cumpridas</th>
+                <th>Meta Mensal</th>
+                <th>Saldo / Déficit</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="annualTableBody"></tbody>
+            <tfoot id="annualTableFoot"></tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ASSINATURAS EXCLUSIVAS PARA IMPRESSÃO A4 -->
+    <footer class="print-only container print-signatures">
+      <div>
+        <div id="printSignTeacher" class="sign-line">Assinatura do(a) Professor(a)</div>
+      </div>
+      <div>
+        <div class="sign-line">Visto da Coordenação Pedagógica / Direção Escolar</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL: NOVO / EDITAR PROFESSOR -->
+  <div id="teacherModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="teacherModalTitle">Cadastrar Novo Professor</h3>
+        <button type="button" id="btnCloseTeacherModal" class="modal-close" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="teacherForm" class="modal-body">
+        <div class="form-group">
+          <label for="modalTeacherName" class="field-label">Nome Completo do(a) Professor(a) *</label>
+          <input type="text" id="modalTeacherName" required placeholder="Ex.: MARIA DO SOCORRO DE SOUZA" style="text-transform: uppercase; font-weight: 700;" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="modalTeacherMatricula" class="field-label">Matrícula</label>
+            <input type="text" id="modalTeacherMatricula" placeholder="Ex.: 14289-1" />
+          </div>
+          <div class="form-group">
+            <label for="modalTeacherWorkload" class="field-label">Carga Horária Semanal</label>
+            <select id="modalTeacherWorkload" style="font-weight: 700;">
+              <option value="12">12h/sem</option>
+              <option value="16">16h/sem</option>
+              <option value="20">20h/sem (100h)</option>
+              <option value="24">24h/sem (120h)</option>
+              <option value="25">25h/sem</option>
+              <option value="30" selected>30h/sem (150h)</option>
+              <option value="32">32h/sem</option>
+              <option value="40">40h/sem (200h)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modalCustomLessons" class="field-label">Meta Semanal Personalizada em Aulas (Opcional)</label>
+          <input type="number" id="modalCustomLessons" step="0.5" min="0" placeholder="Vazio = cálculo automático pelo percentual" />
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" id="btnCancelTeacherModal" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Professor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CALENDÁRIO LETIVO (12 MESES) -->
+  <div id="calendarModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3>Calendário Letivo — Semanas por Mês (JAN a DEZ)</h3>
+        <button type="button" id="btnCloseCalendarModal" class="modal-close" aria-label="Fechar">&times;</button>
+      </div>
+      <form id="calendarForm" class="modal-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0;">
+          <span style="font-size: 0.78rem; font-weight: 700; color: #334155;">Predefinições rápidas:</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <button type="button" id="btnCalPresetRecess" class="btn-tactile-blue">Padrão Escolar (Julho = 2,0 sem.)</button>
+            <button type="button" id="btnCalPreset45" class="btn-tactile">Todos 4,5 sem.</button>
+            <button type="button" id="btnCalPreset40" class="btn-tactile">Todos 4,0 sem.</button>
+          </div>
+        </div>
+
+        <div id="calendarGrid12" class="calendar-grid-12"></div>
+
+        <div class="modal-foot" style="justify-content: space-between;">
+          <span id="calendarAnnualSummary" style="font-size: 0.8rem; font-weight: 800; color: #1e3a8a;" class="tabular"></span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="btnCancelCalendarModal" class="btn-secondary">Cancelar</button>
+            <button type="submit" class="btn-primary">Aplicar Calendário</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO (Substitui confirm()) -->
+  <div id="confirmModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-head" style="background: #991b1b;">
+        <h3 id="confirmTitle">Confirmar Exclusão</h3>
+        <button type="button" id="btnCloseConfirmModal" class="modal-close" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size: 0.85rem; color: #334155;"></p>
+        <div class="modal-foot">
+          <button type="button" id="btnConfirmCancel" class="btn-secondary">Cancelar</button>
+          <button type="button" id="btnConfirmProceed" class="btn-danger-soft" style="background: #dc2626; color: #ffffff; border-color: #dc2626;">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÕES TOAST -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'epama_consolidador_aula_atividade_v4';
+
+      var MONTHS = [
+        { index: 0, short: 'JAN', name: 'Janeiro' },
+        { index: 1, short: 'FEV', name: 'Fevereiro' },
+        { index: 2, short: 'MAR', name: 'Março' },
+        { index: 3, short: 'ABR', name: 'Abril' },
+        { index: 4, short: 'MAI', name: 'Maio' },
+        { index: 5, short: 'JUN', name: 'Junho' },
+        { index: 6, short: 'JUL', name: 'Julho' },
+        { index: 7, short: 'AGO', name: 'Agosto' },
+        { index: 8, short: 'SET', name: 'Setembro' },
+        { index: 9, short: 'OUT', name: 'Outubro' },
+        { index: 10, short: 'NOV', name: 'Novembro' },
+        { index: 11, short: 'DEZ', name: 'Dezembro' }
+      ];
+
+      var WEEKDAYS_FULL = [
+        'Domingo',
+        'Segunda-feira',
+        'Terça-feira',
+        'Quarta-feira',
+        'Quinta-feira',
+        'Sexta-feira',
+        'Sábado'
+      ];
+
+      var WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+      var directoryHandle = null;
+      var editingTeacherId = null;
+      var confirmActionCallback = null;
+
+      function createDefaultMonthlyWeeks() {
+        return [4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 2.0, 4.5, 4.5, 4.5, 4.5, 4.5];
+      }
+
+      function normalizeMonthlyWeeks(arr) {
+        var defaults = createDefaultMonthlyWeeks();
+        var result = [];
+        for (var i = 0; i < 12; i++) {
+          if (Array.isArray(arr) && arr[i] !== undefined && arr[i] !== null && !isNaN(Number(arr[i]))) {
+            result.push(Math.max(0, Number(arr[i])));
+          } else {
+            result.push(defaults[i]);
+          }
+        }
+        return result;
+      }
+
+      function makeId(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function pad2(n) {
+        var v = Math.floor(Math.abs(Number(n) || 0));
+        return v < 10 ? '0' + v : String(v);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBR(val, decimals) {
+        var d = typeof decimals === 'number' ? decimals : 1;
+        var num = Number(val) || 0;
+        return num.toFixed(d).replace('.', ',');
+      }
+
+      function formatClock(totalMinutes) {
+        var mins = Math.round(Number(totalMinutes) || 0);
+        var sign = mins < 0 ? '-' : '';
+        var abs = Math.abs(mins);
+        var h = Math.floor(abs / 60);
+        var m = abs % 60;
+        return sign + pad2(h) + 'h ' + pad2(m) + 'm';
+      }
+
+      function formatDecimalHours(totalMinutes) {
+        var hrs = (Number(totalMinutes) || 0) / 60;
+        return formatBR(hrs, 2) + 'h';
+      }
+
+      function formatMinutesLabel(totalMinutes) {
+        return Math.round(Number(totalMinutes) || 0) + ' min';
+      }
+
+      function parseTimeMinutes(timeStr) {
+        if (!timeStr || typeof timeStr !== 'string') return 0;
+        var parts = timeStr.split(':');
+        if (parts.length < 2) return 0;
+        return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+      }
+
+      function minutesToTime(totalMinutes) {
+        var clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMinutes)));
+        return pad2(Math.floor(clamped / 60)) + ':' + pad2(clamped % 60);
+      }
+
+      function getDaysInMonth(year, monthIndex) {
+        return new Date(Number(year) || 2026, Number(monthIndex) + 1, 0).getDate();
+      }
+
+      function getWeekday(year, monthIndex, day) {
+        var d = new Date(Number(year) || 2026, Number(monthIndex), Number(day) || 1);
+        var idx = d.getDay();
+        return {
+          full: WEEKDAYS_FULL[idx] || '',
+          short: WEEKDAYS_SHORT[idx] || ''
+        };
+      }
+
+      function emptyMonthsObject() {
+        var obj = {};
+        for (var i = 0; i < 12; i++) {
+          obj[i] = [];
+        }
+        return obj;
+      }
+
+      var state = {
+        config: {
+          year: 2026,
+          lessonDurationMin: 50,
+          activityPercent: 33.3333,
+          monthlyWeeks: createDefaultMonthlyWeeks()
+        },
+        selectedTeacherId: null,
+        activeTab: 0,
+        teachers: []
+      };
+
+      function createSeedState() {
+        var p1 = makeId('prof');
+        var p2 = makeId('prof');
+
+        var m1 = emptyMonthsObject();
+        m1[0] = [
+          { id: makeId('reg'), day: 6, start: '07:30', end: '10:00' },
+          { id: makeId('reg'), day: 13, start: '07:30', end: '10:00' },
+          { id: makeId('reg'), day: 20, start: '07:30', end: '10:00' },
+          { id: makeId('reg'), day: 27, start: '07:30', end: '10:00' }
+        ];
+        m1[6] = [
+          { id: makeId('reg'), day: 2, start: '07:30', end: '10:50' },
+          { id: makeId('reg'), day: 9, start: '07:30', end: '10:50' }
+        ];
+
+        var m2 = emptyMonthsObject();
+        m2[0] = [
+          { id: makeId('reg'), day: 8, start: '13:00', end: '16:20' },
+          { id: makeId('reg'), day: 15, start: '13:00', end: '16:20' },
+          { id: makeId('reg'), day: 22, start: '13:00', end: '16:20' }
+        ];
+
+        return {
+          config: {
+            year: 2026,
+            lessonDurationMin: 50,
+            activityPercent: 33.3333,
+            monthlyWeeks: createDefaultMonthlyWeeks()
+          },
+          selectedTeacherId: p1,
+          activeTab: 0,
+          teachers: [
+            {
+              id: p1,
+              name: 'WAGNEANE LEITE LOPES',
+              matricula: '14289-1',
+              weeklyWorkload: 30,
+              customWeeklyLessons: null,
+              months: m1
+            },
+            {
+              id: p2,
+              name: 'FRANCISCO RAFAEL NUNES DO NASCIMENTO',
+              matricula: '15832-0',
+              weeklyWorkload: 40,
+              customWeeklyLessons: null,
+              months: m2
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.teachers) && parsed.teachers.length > 0) {
+              state.config = {
+                year: (parsed.config && Number(parsed.config.year)) || 2026,
+                lessonDurationMin: (parsed.config && Number(parsed.config.lessonDurationMin)) || 50,
+                activityPercent: (parsed.config && Number(parsed.config.activityPercent)) || 33.3333,
+                monthlyWeeks: normalizeMonthlyWeeks(parsed.config && parsed.config.monthlyWeeks)
+              };
+              state.teachers = parsed.teachers.map(function (t) {
+                var normalized = emptyMonthsObject();
+                for (var i = 0; i < 12; i++) {
+                  normalized[i] = Array.isArray(t.months && t.months[i]) ? t.months[i] : [];
+                }
+                return {
+                  id: t.id || makeId('prof'),
+                  name: String(t.name || 'PROFESSOR(A)').toUpperCase(),
+                  matricula: t.matricula || '',
+                  weeklyWorkload: Number(t.weeklyWorkload) || 30,
+                  customWeeklyLessons:
+                    t.customWeeklyLessons !== null && t.customWeeklyLessons !== undefined && t.customWeeklyLessons !== ''
+                      ? Number(t.customWeeklyLessons)
+                      : null,
+                  months: normalized
+                };
+              });
+              state.selectedTeacherId = parsed.selectedTeacherId || state.teachers[0].id;
+              state.activeTab = parsed.activeTab !== undefined ? parsed.activeTab : 0;
+              return;
+            }
+          }
+        } catch (e) {
+          // Ignora falha de leitura e inicia dados padrão
+        }
+        state = createSeedState();
+      }
+
+      function showToast(msg, type) {
+        var container = document.getElementById('toastContainer');
+        if (!container) return;
+        var div = document.createElement('div');
+        div.className = 'toast ' + (type || '');
+        div.textContent = msg;
+        container.appendChild(div);
+        setTimeout(function () {
+          div.style.opacity = '0';
+          setTimeout(function () {
+            if (div.parentNode) div.parentNode.removeChild(div);
+          }, 260);
+        }, 3000);
+      }
+
+      function slugify(str) {
+        return String(str || 'professor')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '')
+          .slice(0, 40) || 'professor';
+      }
+
+      function updateStorageStatusUI(text, isConnected) {
+        var dot = document.getElementById('folderStatusDot');
+        var label = document.getElementById('folderStatusText');
+        if (dot) {
+          if (isConnected) {
+            dot.classList.add('connected');
+          } else {
+            dot.classList.remove('connected');
+          }
+        }
+        if (label) {
+          label.textContent = text;
+        }
+      }
+
+      async function writeJsonFile(dirHandle, filename, obj) {
+        var fh = await dirHandle.getFileHandle(filename, { create: true });
+        var writable = await fh.createWritable();
+        await writable.write(JSON.stringify(obj, null, 2));
+        await writable.close();
+      }
+
+      async function syncConnectedFolder(notifyUser) {
+        if (!directoryHandle) return false;
+        try {
+          var teacher = getActiveTeacher();
+          var consolidatedName = 'aula_atividade_consolidado.json';
+          var individualName = 'prof_' + slugify(teacher.name) + '_' + state.config.year + '.json';
+
+          await writeJsonFile(directoryHandle, consolidatedName, state);
+          await writeJsonFile(directoryHandle, individualName, {
+            exportedAt: new Date().toISOString(),
+            config: state.config,
+            teacher: teacher
+          });
+
+          var hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          updateStorageStatusUI('Pasta conectada: "' + directoryHandle.name + '" (salvo às ' + hora + ')', true);
+          if (notifyUser) {
+            showToast('Dados salvos na pasta "' + directoryHandle.name + '"!', 'success');
+          }
+          return true;
+        } catch (err) {
+          directoryHandle = null;
+          updateStorageStatusUI('Salvo localmente (clique em "Escolher Pasta" para reconectar)', false);
+          if (notifyUser) {
+            showToast('Não foi possível gravar na pasta selecionada.', 'error');
+          }
+          return false;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignora erro de quota ou modo privado
+        }
+        if (directoryHandle) {
+          syncConnectedFolder(false);
+        } else {
+          var hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          updateStorageStatusUI('Salvo localmente no navegador (' + hora + ')', false);
+        }
+      }
+
+      function triggerDownloadJson(filename, dataObj) {
+        var blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 500);
+      }
+
+      async function handleChooseFolder() {
+        if (typeof window.showDirectoryPicker !== 'function') {
+          showToast('Acesso direto a pastas não suportado neste navegador/janela. Use "Salvar Agora".', 'error');
+          return;
+        }
+        try {
+          var handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          directoryHandle = handle;
+          await syncConnectedFolder(true);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('Acesso à pasta bloqueado pelo navegador. Use "Salvar Agora".', 'error');
+        }
+      }
+
+      async function handleSaveNow() {
+        if (directoryHandle) {
+          var ok = await syncConnectedFolder(true);
+          if (ok) return;
+        }
+        var filename = 'aula_atividade_consolidado.json';
+        if (typeof window.showSaveFilePicker === 'function') {
+          try {
+            var fh = await window.showSaveFilePicker({
+              suggestedName: filename,
+              types: [{ description: 'Arquivo JSON', accept: { 'application/json': ['.json'] } }]
+            });
+            var writable = await fh.createWritable();
+            await writable.write(JSON.stringify(state, null, 2));
+            await writable.close();
+            showToast('Arquivo "' + fh.name + '" salvo com sucesso!', 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        triggerDownloadJson(filename, state);
+        showToast('Backup "' + filename + '" baixado!', 'success');
+      }
+
+      function restoreFromJson(parsed) {
+        if (!parsed || typeof parsed !== 'object') {
+          showToast('Arquivo JSON inválido.', 'error');
+          return;
+        }
+        if (Array.isArray(parsed.teachers) && parsed.teachers.length > 0) {
+          state.config = {
+            year: (parsed.config && Number(parsed.config.year)) || 2026,
+            lessonDurationMin: (parsed.config && Number(parsed.config.lessonDurationMin)) || 50,
+            activityPercent: (parsed.config && Number(parsed.config.activityPercent)) || 33.3333,
+            monthlyWeeks: normalizeMonthlyWeeks(parsed.config && parsed.config.monthlyWeeks)
+          };
+          state.teachers = parsed.teachers.map(function (t) {
+            var normalized = emptyMonthsObject();
+            for (var i = 0; i < 12; i++) {
+              normalized[i] = Array.isArray(t.months && t.months[i]) ? t.months[i] : [];
+            }
+            return {
+              id: t.id || makeId('prof'),
+              name: String(t.name || 'PROFESSOR(A)').toUpperCase(),
+              matricula: t.matricula || '',
+              weeklyWorkload: Number(t.weeklyWorkload) || 30,
+              customWeeklyLessons:
+                t.customWeeklyLessons !== null && t.customWeeklyLessons !== undefined && t.customWeeklyLessons !== ''
+                  ? Number(t.customWeeklyLessons)
+                  : null,
+              months: normalized
+            };
+          });
+          state.selectedTeacherId = parsed.selectedTeacherId || state.teachers[0].id;
+          state.activeTab = parsed.activeTab !== undefined ? parsed.activeTab : 0;
+          saveState();
+          renderAll();
+          showToast('Backup completo restaurado com sucesso!', 'success');
+          return;
+        }
+
+        if (parsed.teacher && parsed.teacher.name) {
+          var t = parsed.teacher;
+          var normalized = emptyMonthsObject();
+          for (var m = 0; m < 12; m++) {
+            normalized[m] = Array.isArray(t.months && t.months[m]) ? t.months[m] : [];
+          }
+          var idx = state.teachers.findIndex(function (item) {
+            return item.id === t.id || item.name === String(t.name).toUpperCase();
+          });
+          var imported = {
+            id: idx >= 0 ? state.teachers[idx].id : makeId('prof'),
+            name: String(t.name).toUpperCase(),
+            matricula: t.matricula || '',
+            weeklyWorkload: Number(t.weeklyWorkload) || 30,
+            customWeeklyLessons:
+              t.customWeeklyLessons !== null && t.customWeeklyLessons !== undefined && t.customWeeklyLessons !== ''
+                ? Number(t.customWeeklyLessons)
+                : null,
+            months: normalized
+          };
+          if (idx >= 0) {
+            state.teachers[idx] = imported;
+          } else {
+            state.teachers.push(imported);
+          }
+          state.selectedTeacherId = imported.id;
+          saveState();
+          renderAll();
+          showToast('Ficha do(a) professor(a) ' + imported.name + ' importada!', 'success');
+          return;
+        }
+
+        showToast('Estrutura de backup não reconhecida.', 'error');
+      }
+
+      function getActiveTeacher() {
+        var found = state.teachers.find(function (t) {
+          return t.id === state.selectedTeacherId;
+        });
+        if (!found) {
+          found = state.teachers[0];
+          state.selectedTeacherId = found.id;
+        }
+        return found;
+      }
+
+      function getWeeklyLessonsTarget(teacher) {
+        if (teacher.customWeeklyLessons !== null && !isNaN(teacher.customWeeklyLessons) && teacher.customWeeklyLessons > 0) {
+          return Number(teacher.customWeeklyLessons);
+        }
+        var lessonDuration = Number(state.config.lessonDurationMin) || 50;
+        var pct = (Number(state.config.activityPercent) || 33.3333) / 100;
+        var totalWeeklyMin = (Number(teacher.weeklyWorkload) || 30) * 60;
+        return (totalWeeklyMin * pct) / lessonDuration;
+      }
+
+      function computeMonthMetrics(teacher, monthIndex) {
+        var lessonDuration = Number(state.config.lessonDurationMin) || 50;
+        var weeks = Number(state.config.monthlyWeeks[monthIndex]);
+        if (isNaN(weeks)) weeks = 4.5;
+
+        var weeklyLessons = getWeeklyLessonsTarget(teacher);
+        var metaLessons = weeklyLessons * weeks;
+        var metaMinutes = metaLessons * lessonDuration;
+
+        var entries = teacher.months[monthIndex] || [];
+        var realizedMinutes = 0;
+        entries.forEach(function (item) {
+          var dur = parseTimeMinutes(item.end) - parseTimeMinutes(item.start);
+          if (dur > 0) realizedMinutes += dur;
+        });
+
+        var realizedLessons = realizedMinutes / lessonDuration;
+        var balanceLessons = realizedLessons - metaLessons;
+        var balanceMinutes = realizedMinutes - metaMinutes;
+
+        var deficitLessons = balanceLessons < 0 ? Math.abs(balanceLessons) : 0;
+        var deficitMinutes = balanceMinutes < 0 ? Math.abs(balanceMinutes) : 0;
+
+        return {
+          month: MONTHS[monthIndex],
+          weeks: weeks,
+          sessions: entries.length,
+          metaLessons: metaLessons,
+          metaMinutes: metaMinutes,
+          realizedLessons: realizedLessons,
+          realizedMinutes: realizedMinutes,
+          balanceLessons: balanceLessons,
+          balanceMinutes: balanceMinutes,
+          deficitLessons: deficitLessons,
+          deficitMinutes: deficitMinutes
+        };
+      }
+
+      function renderHeaderControls() {
+        document.getElementById('cfgYear').value = String(state.config.year);
+        document.getElementById('cfgLessonDuration').value = String(state.config.lessonDurationMin);
+        document.getElementById('cfgActivityPercent').value = String(state.config.activityPercent);
+      }
+
+      function renderTeacherBar() {
+        var teacher = getActiveTeacher();
+        var selectEl = document.getElementById('teacherSelect');
+        selectEl.innerHTML = state.teachers
+          .map(function (t) {
+            var mat = t.matricula ? ' (Mat. ' + escapeHtml(t.matricula) + ')' : '';
+            return (
+              '<option value="' +
+              escapeHtml(t.id) +
+              '"' +
+              (t.id === teacher.id ? ' selected' : '') +
+              '>' +
+              escapeHtml(t.name) +
+              mat +
+              ' — ' +
+              t.weeklyWorkload +
+              'h/sem</option>'
+            );
+          })
+          .join('');
+
+        document.getElementById('quickWorkloadSelect').value = String(teacher.weeklyWorkload);
+
+        var weeklyLessons = getWeeklyLessonsTarget(teacher);
+        var isAnnual = state.activeTab === 'ANNUAL';
+        var mIdx = isAnnual ? 0 : Number(state.activeTab);
+        var metrics = computeMonthMetrics(teacher, mIdx);
+
+        var annualWeeks = 0;
+        var annualMetaLessons = 0;
+        var annualMetaMinutes = 0;
+        for (var i = 0; i < 12; i++) {
+          var mm = computeMonthMetrics(teacher, i);
+          annualWeeks += mm.weeks;
+          annualMetaLessons += mm.metaLessons;
+          annualMetaMinutes += mm.metaMinutes;
+        }
+
+        var metaBadgeText = isAnnual
+          ? 'Meta Anual (' + formatBR(annualWeeks, 1) + ' sem.): ' + formatBR(annualMetaLessons, 1) + ' aulas'
+          : 'Meta ' +
+            MONTHS[mIdx].short +
+            ' (' +
+            formatBR(metrics.weeks, 1) +
+            ' sem.): ' +
+            formatBR(metrics.metaLessons, 1) +
+            ' aulas (' +
+            formatClock(metrics.metaMinutes) +
+            ')';
+
+        document.getElementById('teacherTargetBadges').innerHTML =
+          '<span class="pill pill-blue tabular">Direito Semanal: ' +
+          formatBR(weeklyLessons, 1) +
+          ' aulas/sem</span>' +
+          '<span class="pill pill-green tabular">' +
+          metaBadgeText +
+          '</span>';
+
+        // Atualiza cabeçalho de impressão A4
+        var year = state.config.year;
+        var lessonDuration = state.config.lessonDurationMin;
+        document.getElementById('printEmitDate').textContent =
+          'Emitido em ' + new Date().toLocaleDateString('pt-BR') + ' às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+        if (isAnnual) {
+          document.getElementById('printDocTitle').textContent = 'Relatório Consolidado Anual de Aula-Atividade — ' + year;
+          document.getElementById('printDocSubtitle').textContent =
+            'Consolidado das 12 Folhas Mensais (' + formatBR(annualWeeks, 1) + ' semanas letivas • Hora-aula: ' + lessonDuration + ' min)';
+          document.getElementById('printTeacherDetails').innerHTML =
+            '<div><strong>Professor(a):</strong><br/>' + escapeHtml(teacher.name) + '</div>' +
+            '<div><strong>Matrícula / Ano:</strong><br/>' + escapeHtml(teacher.matricula || '—') + ' • ' + year + '</div>' +
+            '<div><strong>Carga Horária:</strong><br/>' + teacher.weeklyWorkload + 'h/sem (' + formatBR(weeklyLessons, 1) + ' aulas/sem)</div>' +
+            '<div><strong>Meta Anual:</strong><br/>' + formatBR(annualMetaLessons, 1) + ' aulas (' + formatClock(annualMetaMinutes) + ')</div>';
+        } else {
+          var monthObj = MONTHS[mIdx];
+          document.getElementById('printDocTitle').textContent =
+            'Folha de Registro de Aula-Atividade — ' + monthObj.name + '/' + year;
+          document.getElementById('printDocSubtitle').textContent =
+            'Apuração Mensal Detalhada • ' + formatBR(metrics.weeks, 1) + ' semanas letivas • Hora-aula: ' + lessonDuration + ' min';
+          document.getElementById('printTeacherDetails').innerHTML =
+            '<div><strong>Professor(a):</strong><br/>' + escapeHtml(teacher.name) + '</div>' +
+            '<div><strong>Matrícula / Ano:</strong><br/>' + escapeHtml(teacher.matricula || '—') + ' • ' + year + '</div>' +
+            '<div><strong>Carga Horária:</strong><br/>' + teacher.weeklyWorkload + 'h/sem (' + formatBR(weeklyLessons, 1) + ' aulas/sem)</div>' +
+            '<div><strong>Meta ' + monthObj.short + ':</strong><br/>' + formatBR(metrics.metaLessons, 1) + ' aulas (' + formatClock(metrics.metaMinutes) + ')</div>';
+        }
+
+        document.getElementById('printSignTeacher').textContent = teacher.name + ' — Assinatura do(a) Professor(a)';
+      }
+
+      function renderTabs() {
+        var nav = document.getElementById('tabsNav');
+        var teacher = getActiveTeacher();
+
+        var html = MONTHS.map(function (m) {
+          var active = state.activeTab === m.index;
+          var count = (teacher.months[m.index] || []).length;
+          return (
+            '<button type="button" data-tab="' +
+            m.index +
+            '" class="tab-btn' +
+            (active ? ' active' : '') +
+            '">' +
+            '<span>' +
+            m.short +
+            '</span>' +
+            '<span class="tab-badge' +
+            (count > 0 ? ' has-data' : '') +
+            ' tabular">' +
+            count +
+            '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var annualActive = state.activeTab === 'ANNUAL';
+        html +=
+          '<button type="button" data-tab="ANNUAL" class="tab-btn tab-btn-annual' +
+          (annualActive ? ' active' : '') +
+          '">ANUAL (Consolidado)</button>';
+
+        nav.innerHTML = html;
+
+        nav.querySelectorAll('[data-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-tab');
+            state.activeTab = val === 'ANNUAL' ? 'ANNUAL' : Number(val);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function buildKpiCardHtml(title, mainText, lessonsVal, minutesVal, accentClass) {
+        return (
+          '<div class="kpi-card ' +
+          accentClass +
+          '">' +
+          '<div class="kpi-label">' +
+          escapeHtml(title) +
+          '</div>' +
+          '<div class="kpi-main tabular">' +
+          escapeHtml(mainText) +
+          '</div>' +
+          '<div class="kpi-units tabular">' +
+          '<span class="unit-tag">' +
+          formatBR(lessonsVal, 1) +
+          ' aulas</span>' +
+          '<span class="unit-tag">' +
+          formatClock(minutesVal) +
+          ' (' +
+          formatDecimalHours(minutesVal) +
+          ')</span>' +
+          '<span class="unit-tag">' +
+          formatMinutesLabel(minutesVal) +
+          '</span>' +
+          '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderMonthlySvgChart(metrics) {
+        var container = document.getElementById('monthSvgContainer');
+        var maxLessons = Math.max(metrics.metaLessons, metrics.realizedLessons, metrics.deficitLessons, 1) * 1.28;
+
+        var width = 680;
+        var height = 270;
+        var topPad = 48;
+        var bottomPad = 48;
+        var chartH = height - topPad - bottomPad;
+        var baselineY = topPad + chartH;
+
+        var realizedColor = metrics.realizedLessons >= metrics.metaLessons - 0.01 ? '#059669' : '#1e3a8a';
+        var deficitColor = metrics.deficitLessons > 0.01 ? '#dc2626' : '#059669';
+
+        var items = [
+          {
+            label: 'META DO MÊS',
+            lessons: metrics.metaLessons,
+            minutes: metrics.metaMinutes,
+            color: '#d97706',
+            subNote: formatBR(metrics.weeks, 1) + ' sem. letivas'
+          },
+          {
+            label: 'EFETIVAMENTE REALIZADO',
+            lessons: metrics.realizedLessons,
+            minutes: metrics.realizedMinutes,
+            color: realizedColor,
+            subNote: metrics.sessions + (metrics.sessions === 1 ? ' sessão' : ' sessões')
+          },
+          {
+            label: 'DÉFICIT',
+            lessons: metrics.deficitLessons,
+            minutes: metrics.deficitMinutes,
+            color: deficitColor,
+            subNote: metrics.deficitLessons > 0.01 ? 'Pendente no mês' : 'Sem déficit / Meta atingida'
+          }
+        ];
+
+        var centers = [140, 340, 540];
+        var barW = 92;
+
+        var svg =
+          '<svg viewBox="0 0 ' +
+          width +
+          ' ' +
+          height +
+          '" style="width: 100%; max-width: 680px; height: auto; display: block;" role="img" aria-label="Gráfico comparativo Meta, Efetivamente Realizado e Déficit">';
+
+        // Linhas horizontais de grade
+        for (var g = 0; g <= 4; g++) {
+          var gy = topPad + (chartH * g) / 4;
+          svg +=
+            '<line x1="40" y1="' +
+            gy +
+            '" x2="' +
+            (width - 40) +
+            '" y2="' +
+            gy +
+            '" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="' +
+            (g === 4 ? '0' : '4 4') +
+            '" />';
+        }
+
+        // Linha de base
+        svg += '<line x1="40" y1="' + baselineY + '" x2="' + (width - 40) + '" y2="' + baselineY + '" stroke="#94a3b8" stroke-width="1.5" />';
+
+        // Linha tracejada de referência da Meta
+        var metaY = baselineY - (metrics.metaLessons / maxLessons) * chartH;
+        svg +=
+          '<line x1="40" y1="' +
+          metaY +
+          '" x2="' +
+          (width - 40) +
+          '" y2="' +
+          metaY +
+          '" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4" />';
+
+        items.forEach(function (bar, idx) {
+          var cx = centers[idx];
+          var x = cx - barW / 2;
+          var rawH = (bar.lessons / maxLessons) * chartH;
+          var barH = bar.lessons > 0 ? Math.max(rawH, 4) : 2;
+          var y = baselineY - barH;
+
+          svg +=
+            '<rect x="' +
+            x +
+            '" y="' +
+            y +
+            '" width="' +
+            barW +
+            '" height="' +
+            barH +
+            '" rx="6" fill="' +
+            bar.color +
+            '" />';
+
+          // Rótulos superiores (Aulas + Horas/Minutos)
+          svg +=
+            '<text x="' +
+            cx +
+            '" y="' +
+            (y - 20) +
+            '" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">' +
+            formatBR(bar.lessons, 1) +
+            ' aulas</text>';
+
+          svg +=
+            '<text x="' +
+            cx +
+            '" y="' +
+            (y - 6) +
+            '" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">' +
+            formatClock(bar.minutes) +
+            ' (' +
+            formatMinutesLabel(bar.minutes) +
+            ')</text>';
+
+          // Rótulos inferiores
+          svg +=
+            '<text x="' +
+            cx +
+            '" y="' +
+            (baselineY + 18) +
+            '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">' +
+            bar.label +
+            '</text>';
+
+          svg +=
+            '<text x="' +
+            cx +
+            '" y="' +
+            (baselineY + 33) +
+            '" text-anchor="middle" font-size="10" font-weight="600" fill="' +
+            bar.color +
+            '">' +
+            bar.subNote +
+            '</text>';
+        });
+
+        svg += '</svg>';
+        container.innerHTML = svg;
+      }
+
+      function renderMonthlyView() {
+        var teacher = getActiveTeacher();
+        var mIdx = Number(state.activeTab);
+        var monthObj = MONTHS[mIdx];
+        var metrics = computeMonthMetrics(teacher, mIdx);
+
+        // Barra de Semanas Letivas
+        document.getElementById('monthWeeksHeading').textContent =
+          'Semanas Letivas em ' + monthObj.name + ': ' + formatBR(metrics.weeks, 1) + ' semanas';
+        document.getElementById('inputMonthWeeks').value = String(metrics.weeks);
+
+        // KPIs Triplos do Mês
+        var hasDeficit = metrics.deficitLessons > 0.01;
+        var balanceTitle = metrics.balanceLessons >= 0 ? 'Saldo Positivo / Crédito' : 'Saldo Negativo';
+        var balanceMain = (metrics.balanceLessons >= 0 ? '+' : '') + formatBR(metrics.balanceLessons, 1) + ' aulas';
+
+        var deficitTitle = 'Déficit Apurado';
+        var deficitMain = hasDeficit ? formatBR(metrics.deficitLessons, 1) + ' aulas' : 'Sem déficit (0,0)';
+
+        document.getElementById('monthKpiGrid').innerHTML =
+          buildKpiCardHtml(
+            'Meta do Mês (' + formatBR(metrics.weeks, 1) + ' sem.)',
+            formatBR(metrics.metaLessons, 1) + ' aulas',
+            metrics.metaLessons,
+            metrics.metaMinutes,
+            'amber'
+          ) +
+          buildKpiCardHtml(
+            'Efetivamente Realizado',
+            formatBR(metrics.realizedLessons, 1) + ' aulas',
+            metrics.realizedLessons,
+            metrics.realizedMinutes,
+            'blue'
+          ) +
+          buildKpiCardHtml(
+            balanceTitle,
+            balanceMain,
+            metrics.balanceLessons,
+            metrics.balanceMinutes,
+            metrics.balanceLessons >= 0 ? 'green' : 'red'
+          ) +
+          buildKpiCardHtml(
+            deficitTitle,
+            deficitMain,
+            metrics.deficitLessons,
+            metrics.deficitMinutes,
+            hasDeficit ? 'red' : 'green'
+          );
+
+        // Gráfico Mensal Centralizado
+        document.getElementById('monthChartTitle').textContent =
+          'Comparativo Mensal: Meta vs. Efetivamente Realizado vs. Déficit — ' + monthObj.name + '/' + state.config.year;
+        document.getElementById('monthChartSubtitle').textContent =
+          'Referência: ' + formatBR(metrics.weeks, 1) + ' semanas letivas • Hora-aula de ' + state.config.lessonDurationMin + ' minutos';
+        renderMonthlySvgChart(metrics);
+
+        // Formulário Tátil
+        document.getElementById('entryFormTitle').textContent = 'Registrar Aula-Atividade — ' + monthObj.name;
+        var maxDays = getDaysInMonth(state.config.year, mIdx);
+        var dayInput = document.getElementById('inputDay');
+        dayInput.max = String(maxDays);
+        if (Number(dayInput.value) > maxDays) dayInput.value = String(maxDays);
+        updateDayAndPreview();
+
+        // Tabela Mensal
+        document.getElementById('monthTableTitle').textContent =
+          'Folha de Registro — ' + monthObj.name + '/' + state.config.year;
+        document.getElementById('monthTableSub').textContent =
+          metrics.sessions + (metrics.sessions === 1 ? ' lançamento registrado' : ' lançamentos registrados');
+
+        var entries = (teacher.months[mIdx] || []).slice().sort(function (a, b) {
+          if (a.day !== b.day) return a.day - b.day;
+          return parseTimeMinutes(a.start) - parseTimeMinutes(b.start);
+        });
+
+        var tbody = document.getElementById('monthEntriesBody');
+        var lessonDuration = Number(state.config.lessonDurationMin) || 50;
+
+        if (entries.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" style="text-align: center; padding: 26px; color: #64748b;">Nenhum lançamento registrado em ' +
+            monthObj.name +
+            '. Utilize o painel ao lado para registrar.</td></tr>';
+        } else {
+          tbody.innerHTML = entries
+            .map(function (item) {
+              var durMin = Math.max(0, parseTimeMinutes(item.end) - parseTimeMinutes(item.start));
+              var lessons = durMin / lessonDuration;
+              var wd = getWeekday(state.config.year, mIdx, item.day);
+              var dateFormatted = pad2(item.day) + '/' + pad2(mIdx + 1) + '/' + state.config.year;
+
+              return (
+                '<tr>' +
+                '<td class="tabular"><strong>' +
+                dateFormatted +
+                '</strong> <span style="color: #64748b; font-size: 0.75rem;">(' +
+                wd.short +
+                ')</span></td>' +
+                '<td class="tabular">' +
+                escapeHtml(item.start) +
+                '</td>' +
+                '<td class="tabular">' +
+                escapeHtml(item.end) +
+                '</td>' +
+                '<td class="tabular">' +
+                formatMinutesLabel(durMin) +
+                '</td>' +
+                '<td class="tabular">' +
+                formatClock(durMin) +
+                ' <span style="color: #64748b; font-size: 0.74rem;">(' +
+                formatDecimalHours(durMin) +
+                ')</span></td>' +
+                '<td class="tabular"><strong>' +
+                formatBR(lessons, 1) +
+                '</strong></td>' +
+                '<td class="no-print" style="text-align: right;">' +
+                '<button type="button" data-delete-entry="' +
+                escapeHtml(item.id) +
+                '" class="btn-icon-del" title="Excluir registro">Excluir</button>' +
+                '</td>' +
+                '</tr>'
+              );
+            })
+            .join('');
+        }
+
+        document.getElementById('monthEntriesFoot').innerHTML =
+          '<tr>' +
+          '<td colspan="3">TOTAL DO MÊS (' +
+          monthObj.short +
+          ')</td>' +
+          '<td class="tabular">' +
+          formatMinutesLabel(metrics.realizedMinutes) +
+          '</td>' +
+          '<td class="tabular">' +
+          formatClock(metrics.realizedMinutes) +
+          ' (' +
+          formatDecimalHours(metrics.realizedMinutes) +
+          ')</td>' +
+          '<td class="tabular">' +
+          formatBR(metrics.realizedLessons, 1) +
+          ' aulas</td>' +
+          '<td class="no-print"></td>' +
+          '</tr>';
+
+        tbody.querySelectorAll('[data-delete-entry]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var entryId = btn.getAttribute('data-delete-entry');
+            openConfirmDialog('Excluir Registro', 'Deseja realmente excluir este lançamento da folha mensal?', function () {
+              teacher.months[mIdx] = (teacher.months[mIdx] || []).filter(function (e) {
+                return e.id !== entryId;
+              });
+              saveState();
+              renderAll();
+              showToast('Lançamento removido.', 'success');
+            });
+          });
+        });
+      }
+
+      function renderAnnualSvgChart(allMonthsMetrics) {
+        var container = document.getElementById('annualSvgContainer');
+        var maxVal = 1;
+        allMonthsMetrics.forEach(function (m) {
+          maxVal = Math.max(maxVal, m.metaLessons, m.realizedLessons, m.deficitLessons);
+        });
+        maxVal = maxVal * 1.22;
+
+        var width = 920;
+        var height = 280;
+        var leftPad = 42;
+        var rightPad = 20;
+        var topPad = 30;
+        var bottomPad = 44;
+        var plotW = width - leftPad - rightPad;
+        var plotH = height - topPad - bottomPad;
+        var baselineY = topPad + plotH;
+        var groupW = plotW / 12;
+        var barW = 14;
+
+        var svg =
+          '<svg viewBox="0 0 ' +
+          width +
+          ' ' +
+          height +
+          '" style="width: 100%; min-width: 680px; height: auto; display: block;" role="img" aria-label="Gráfico Anual Meta, Realizado e Déficit por Mês">';
+
+        for (var g = 0; g <= 4; g++) {
+          var gy = topPad + (plotH * g) / 4;
+          var labelVal = ((4 - g) / 4) * maxVal;
+          svg +=
+            '<line x1="' +
+            leftPad +
+            '" y1="' +
+            gy +
+            '" x2="' +
+            (width - rightPad) +
+            '" y2="' +
+            gy +
+            '" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="' +
+            (g === 4 ? '0' : '4 4') +
+            '" />';
+          svg +=
+            '<text x="' +
+            (leftPad - 6) +
+            '" y="' +
+            (gy + 4) +
+            '" text-anchor="end" font-size="10" fill="#64748b">' +
+            Math.round(labelVal) +
+            '</text>';
+        }
+
+        allMonthsMetrics.forEach(function (m, idx) {
+          var gx = leftPad + idx * groupW + groupW / 2;
+          var metaH = (m.metaLessons / maxVal) * plotH;
+          var realH = (m.realizedLessons / maxVal) * plotH;
+          var defH = (m.deficitLessons / maxVal) * plotH;
+
+          var realColor = m.realizedLessons >= m.metaLessons - 0.01 ? '#059669' : '#1e3a8a';
+
+          // Barra 1: Meta
+          svg +=
+            '<rect x="' +
+            (gx - barW * 1.5 - 2) +
+            '" y="' +
+            (baselineY - Math.max(metaH, 2)) +
+            '" width="' +
+            barW +
+            '" height="' +
+            Math.max(metaH, 2) +
+            '" rx="3" fill="#d97706" />';
+
+          // Barra 2: Realizado
+          svg +=
+            '<rect x="' +
+            (gx - barW * 0.5) +
+            '" y="' +
+            (baselineY - Math.max(realH, 2)) +
+            '" width="' +
+            barW +
+            '" height="' +
+            Math.max(realH, 2) +
+            '" rx="3" fill="' +
+            realColor +
+            '" />';
+
+          // Barra 3: Déficit
+          svg +=
+            '<rect x="' +
+            (gx + barW * 0.5 + 2) +
+            '" y="' +
+            (baselineY - Math.max(defH, 2)) +
+            '" width="' +
+            barW +
+            '" height="' +
+            Math.max(defH, 2) +
+            '" rx="3" fill="' +
+            (m.deficitLessons > 0.01 ? '#dc2626' : '#cbd5e1') +
+            '" />';
+
+          // Rótulo do mês
+          svg +=
+            '<text x="' +
+            gx +
+            '" y="' +
+            (baselineY + 16) +
+            '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">' +
+            m.month.short +
+            '</text>';
+
+          svg +=
+            '<text x="' +
+            gx +
+            '" y="' +
+            (baselineY + 30) +
+            '" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">' +
+            formatBR(m.realizedLessons, 1) +
+            '/' +
+            formatBR(m.metaLessons, 1) +
+            '</text>';
+        });
+
+        svg += '</svg>';
+        container.innerHTML = svg;
+      }
+
+      function renderAnnualView() {
+        var teacher = getActiveTeacher();
+        document.getElementById('annualHeading').textContent =
+          'Consolidado Anual (12 Meses) — ' + state.config.year;
+
+        var allMetrics = [];
+        var totWeeks = 0;
+        var totSessions = 0;
+        var totMetaLessons = 0;
+        var totMetaMinutes = 0;
+        var totRealLessons = 0;
+        var totRealMinutes = 0;
+        var totDeficitLessons = 0;
+        var totDeficitMinutes = 0;
+
+        for (var i = 0; i < 12; i++) {
+          var mm = computeMonthMetrics(teacher, i);
+          allMetrics.push(mm);
+          totWeeks += mm.weeks;
+          totSessions += mm.sessions;
+          totMetaLessons += mm.metaLessons;
+          totMetaMinutes += mm.metaMinutes;
+          totRealLessons += mm.realizedLessons;
+          totRealMinutes += mm.realizedMinutes;
+          totDeficitLessons += mm.deficitLessons;
+          totDeficitMinutes += mm.deficitMinutes;
+        }
+
+        var annualBalanceLessons = totRealLessons - totMetaLessons;
+        var annualBalanceMinutes = totRealMinutes - totMetaMinutes;
+        var hasAnnualDeficit = annualBalanceLessons < -0.01;
+
+        document.getElementById('annualKpiGrid').innerHTML =
+          buildKpiCardHtml(
+            'Meta Anual (' + formatBR(totWeeks, 1) + ' sem.)',
+            formatBR(totMetaLessons, 1) + ' aulas',
+            totMetaLessons,
+            totMetaMinutes,
+            'amber'
+          ) +
+          buildKpiCardHtml(
+            'Total Efetivamente Realizado',
+            formatBR(totRealLessons, 1) + ' aulas',
+            totRealLessons,
+            totRealMinutes,
+            'blue'
+          ) +
+          buildKpiCardHtml(
+            annualBalanceLessons >= 0 ? 'Saldo Anual Positivo' : 'Saldo Anual Negativo',
+            (annualBalanceLessons >= 0 ? '+' : '') + formatBR(annualBalanceLessons, 1) + ' aulas',
+            annualBalanceLessons,
+            annualBalanceMinutes,
+            annualBalanceLessons >= 0 ? 'green' : 'red'
+          ) +
+          buildKpiCardHtml(
+            'Soma dos Déficits Mensais',
+            totDeficitLessons > 0.01 ? formatBR(totDeficitLessons, 1) + ' aulas' : 'Sem déficit (0,0)',
+            totDeficitLessons,
+            totDeficitMinutes,
+            totDeficitLessons > 0.01 ? 'red' : 'green'
+          );
+
+        renderAnnualSvgChart(allMetrics);
+
+        var tbody = document.getElementById('annualTableBody');
+        tbody.innerHTML = allMetrics
+          .map(function (m) {
+            var isOk = m.realizedLessons >= m.metaLessons - 0.01;
+            var statusHtml =
+              m.sessions === 0 && m.metaLessons === 0
+                ? '<span class="badge-status badge-empty">Sem meta</span>'
+                : isOk
+                ? '<span class="badge-status badge-ok">Meta atingida</span>'
+                : '<span class="badge-status badge-deficit">Déficit: ' + formatBR(m.deficitLessons, 1) + ' aulas</span>';
+
+            var balSign = m.balanceLessons >= 0 ? '+' : '';
+            return (
+              '<tr>' +
+              '<td><strong>' +
+              m.month.name +
+              ' (' +
+              m.month.short +
+              ')</strong></td>' +
+              '<td class="tabular">' +
+              formatBR(m.weeks, 1) +
+              '</td>' +
+              '<td class="tabular">' +
+              m.sessions +
+              '</td>' +
+              '<td class="tabular">' +
+              formatMinutesLabel(m.realizedMinutes) +
+              '</td>' +
+              '<td class="tabular">' +
+              formatClock(m.realizedMinutes) +
+              ' (' +
+              formatDecimalHours(m.realizedMinutes) +
+              ')</td>' +
+              '<td class="tabular"><strong>' +
+              formatBR(m.realizedLessons, 1) +
+              ' aulas</strong></td>' +
+              '<td class="tabular">' +
+              formatBR(m.metaLessons, 1) +
+              ' aulas (' +
+              formatClock(m.metaMinutes) +
+              ')</td>' +
+              '<td class="tabular" style="font-weight: 700; color: ' +
+              (m.balanceLessons >= -0.01 ? '#059669' : '#dc2626') +
+              ';">' +
+              balSign +
+              formatBR(m.balanceLessons, 1) +
+              ' aulas / ' +
+              formatClock(m.balanceMinutes) +
+              '</td>' +
+              '<td>' +
+              statusHtml +
+              '</td>' +
+              '</tr>'
+            );
+          })
+          .join('');
+
+        var totBalSign = annualBalanceLessons >= 0 ? '+' : '';
+        document.getElementById('annualTableFoot').innerHTML =
+          '<tr>' +
+          '<td>TOTAL ANUAL</td>' +
+          '<td class="tabular">' +
+          formatBR(totWeeks, 1) +
+          '</td>' +
+          '<td class="tabular">' +
+          totSessions +
+          '</td>' +
+          '<td class="tabular">' +
+          formatMinutesLabel(totRealMinutes) +
+          '</td>' +
+          '<td class="tabular">' +
+          formatClock(totRealMinutes) +
+          ' (' +
+          formatDecimalHours(totRealMinutes) +
+          ')</td>' +
+          '<td class="tabular">' +
+          formatBR(totRealLessons, 1) +
+          ' aulas</td>' +
+          '<td class="tabular">' +
+          formatBR(totMetaLessons, 1) +
+          ' aulas (' +
+          formatClock(totMetaMinutes) +
+          ')</td>' +
+          '<td class="tabular">' +
+          totBalSign +
+          formatBR(annualBalanceLessons, 1) +
+          ' aulas / ' +
+          formatClock(annualBalanceMinutes) +
+          '</td>' +
+          '<td>' +
+          (hasAnnualDeficit ? 'Déficit Anual' : 'Regular') +
+          '</td>' +
+          '</tr>';
+      }
+
+      function updateDayAndPreview() {
+        var mIdx = state.activeTab === 'ANNUAL' ? 0 : Number(state.activeTab);
+        var day = Number(document.getElementById('inputDay').value) || 1;
+        var wd = getWeekday(state.config.year, mIdx, day);
+        document.getElementById('weekdayBadge').textContent = wd.full;
+
+        var startVal = document.getElementById('inputStartTime').value;
+        var endVal = document.getElementById('inputEndTime').value;
+        var diffMin = parseTimeMinutes(endVal) - parseTimeMinutes(startVal);
+        var lessonDuration = Number(state.config.lessonDurationMin) || 50;
+        var previewBox = document.getElementById('liveSessionPreview');
+
+        if (diffMin <= 0) {
+          previewBox.classList.add('invalid');
+          previewBox.innerHTML =
+            '<strong>Atenção:</strong> O horário de Saída deve ser maior que o horário de Entrada.';
+        } else {
+          previewBox.classList.remove('invalid');
+          var lessons = diffMin / lessonDuration;
+          previewBox.innerHTML =
+            '<span><strong>Prévia da Sessão:</strong> ' +
+            formatMinutesLabel(diffMin) +
+            ' • ' +
+            formatClock(diffMin) +
+            ' (' +
+            formatDecimalHours(diffMin) +
+            ')</span>' +
+            '<span style="font-weight: 800; color: #1e3a8a;">= ' +
+            formatBR(lessons, 1) +
+            ' aulas</span>';
+        }
+      }
+
+      function registerCurrentSession() {
+        if (state.activeTab === 'ANNUAL') return;
+        var mIdx = Number(state.activeTab);
+        var maxDays = getDaysInMonth(state.config.year, mIdx);
+        var dayInput = document.getElementById('inputDay');
+        var day = Math.max(1, Math.min(maxDays, Number(dayInput.value) || 1));
+        var startVal = document.getElementById('inputStartTime').value;
+        var endVal = document.getElementById('inputEndTime').value;
+
+        var diffMin = parseTimeMinutes(endVal) - parseTimeMinutes(startVal);
+        if (diffMin <= 0) {
+          showToast('Horário inválido: a Saída deve ser posterior à Entrada.', 'error');
+          return;
+        }
+
+        var teacher = getActiveTeacher();
+        teacher.months[mIdx].push({
+          id: makeId('reg'),
+          day: day,
+          start: startVal,
+          end: endVal
+        });
+
+        // Avança automaticamente +7 dias se couber no mês, mantendo agilidade semanal
+        if (day + 7 <= maxDays) {
+          dayInput.value = String(day + 7);
+        }
+
+        saveState();
+        renderAll();
+        showToast('Aula-atividade registrada no dia ' + pad2(day) + '/' + pad2(mIdx + 1) + '!', 'success');
+      }
+
+      function renderAll() {
+        renderHeaderControls();
+        renderTeacherBar();
+        renderTabs();
+
+        var isAnnual = state.activeTab === 'ANNUAL';
+        var monthlyEl = document.getElementById('monthlyView');
+        var annualEl = document.getElementById('annualView');
+
+        if (isAnnual) {
+          monthlyEl.classList.add('hidden');
+          annualEl.classList.remove('hidden');
+          renderAnnualView();
+        } else {
+          annualEl.classList.add('hidden');
+          monthlyEl.classList.remove('hidden');
+          renderMonthlyView();
+        }
+      }
+
+      function exportAnnualCsv() {
+        var teacher = getActiveTeacher();
+        var lines = [];
+        lines.push('ESCOLA PROFESSORA ANTONIA MARINHO APOLINARIO (EPAMA)');
+        lines.push('Professor(a);' + teacher.name + ';Matricula;' + (teacher.matricula || '-') + ';Ano;' + state.config.year);
+        lines.push('Mes;Semanas Letivas;Sessoes;Minutos Totais;Horas Relogio;Aulas Cumpridas;Meta Aulas;Saldo Aulas;Deficit Aulas');
+
+        var totMin = 0;
+        var totLessons = 0;
+        var totMeta = 0;
+        var totDef = 0;
+
+        for (var i = 0; i < 12; i++) {
+          var m = computeMonthMetrics(teacher, i);
+          totMin += m.realizedMinutes;
+          totLessons += m.realizedLessons;
+          totMeta += m.metaLessons;
+          totDef += m.deficitLessons;
+
+          lines.push(
+            [
+              m.month.name,
+              formatBR(m.weeks, 1),
+              m.sessions,
+              Math.round(m.realizedMinutes),
+              formatClock(m.realizedMinutes),
+              formatBR(m.realizedLessons, 2),
+              formatBR(m.metaLessons, 2),
+              formatBR(m.balanceLessons, 2),
+              formatBR(m.deficitLessons, 2)
+            ].join(';')
+          );
+        }
+
+        lines.push(
+          [
+            'TOTAL ANUAL',
+            '-',
+            '-',
+            Math.round(totMin),
+            formatClock(totMin),
+            formatBR(totLessons, 2),
+            formatBR(totMeta, 2),
+            formatBR(totLessons - totMeta, 2),
+            formatBR(totDef, 2)
+          ].join(';')
+        );
+
+        var csvContent = '\uFEFF' + lines.join('\r\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'consolidado_aula_atividade_' + slugify(teacher.name) + '_' + state.config.year + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 500);
+        showToast('Planilha CSV exportada para Excel!', 'success');
+      }
+
+      function downloadTeacherImportTemplate() {
+        var yr = state.config.year || 2026;
+        var headers = [
+          'Nome do Professor',
+          'Matrícula',
+          'Disciplina',
+          'Turno',
+          'Carga Horária Semanal (h)',
+          'Data (DD/MM/AAAA)',
+          'Hora Início (HH:MM)',
+          'Hora Fim (HH:MM)',
+          'Observação'
+        ];
+
+        var sampleRows = [
+          [
+            'MARIA DO SOCORRO DE SOUZA',
+            '14320-5',
+            'Língua Portuguesa',
+            'Manhã',
+            '30',
+            '06/02/' + yr,
+            '07:30',
+            '10:00',
+            'Planejamento pedagógico semanal'
+          ],
+          [
+            'MARIA DO SOCORRO DE SOUZA',
+            '14320-5',
+            'Língua Portuguesa',
+            'Manhã',
+            '30',
+            '13/02/' + yr,
+            '07:30',
+            '10:00',
+            'Elaboração de avaliações'
+          ],
+          [
+            'JOSE PAULINO DE SOUSA NETO',
+            '15901-2',
+            'Matemática',
+            'Tarde',
+            '40',
+            '09/02/' + yr,
+            '13:00',
+            '16:20',
+            'Atendimento e correção'
+          ],
+          [
+            'ADONETE MARIA GOMES',
+            '16104-8',
+            'Polivalente',
+            'Manhã',
+            '20',
+            '',
+            '',
+            '',
+            'Apenas cadastro inicial (sem horários)'
+          ]
+        ];
+
+        var lines = [headers.join(';')].concat(
+          sampleRows.map(function (row) {
+            return row.join(';');
+          })
+        );
+
+        var csvContent = '\uFEFF' + lines.join('\r\n');
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'modelo_importacao_professores.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 500);
+        showToast('Modelo "modelo_importacao_professores.csv" baixado!', 'success');
+      }
+
+      function parseCsvLine(line, delimiter) {
+        var result = [];
+        var current = '';
+        var inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === delimiter && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function normalizeHeaderKey(str) {
+        return String(str || '')
+          .replace(/^\uFEFF/, '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
+      }
+
+      function normalizeTimeCell(raw) {
+        var val = String(raw || '').trim();
+        if (!val) return '';
+        var m = val.match(/^(\d{1,2}):(\d{1,2})/);
+        if (!m) return '';
+        var hh = parseInt(m[1], 10);
+        var mm = parseInt(m[2], 10);
+        if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return '';
+        return pad2(hh) + ':' + pad2(mm);
+      }
+
+      function parseDateCell(raw) {
+        var val = String(raw || '').trim();
+        if (!val) return null;
+        var m = val.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?$/);
+        if (!m) return null;
+        var day = parseInt(m[1], 10);
+        var month = parseInt(m[2], 10);
+        var year = m[3] ? parseInt(m[3], 10) : state.config.year;
+        if (year < 100) year += 2000;
+        if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+        var maxDays = getDaysInMonth(year, month - 1);
+        if (day > maxDays) day = maxDays;
+        return { day: day, monthIndex: month - 1, year: year };
+      }
+
+      function importTeachersFromCsvText(rawText) {
+        var cleanText = String(rawText || '').replace(/^\uFEFF/, '');
+        var rawLines = cleanText
+          .split(/\r?\n/)
+          .map(function (l) {
+            return l.trim();
+          })
+          .filter(function (l) {
+            return l.length > 0;
+          });
+
+        if (rawLines.length < 2) {
+          showToast('A planilha CSV está vazia ou não possui linhas de dados.', 'error');
+          return;
+        }
+
+        var firstLine = rawLines[0];
+        var semiCount = (firstLine.match(/;/g) || []).length;
+        var commaCount = (firstLine.match(/,/g) || []).length;
+        var delimiter = semiCount >= commaCount ? ';' : ',';
+
+        var headerCols = parseCsvLine(firstLine, delimiter).map(normalizeHeaderKey);
+        var colMap = {
+          name: -1,
+          matricula: -1,
+          disciplina: -1,
+          turno: -1,
+          workload: -1,
+          date: -1,
+          start: -1,
+          end: -1,
+          obs: -1
+        };
+
+        headerCols.forEach(function (h, idx) {
+          if (colMap.name === -1 && (h.indexOf('nome') !== -1 || h.indexOf('professor') !== -1)) {
+            colMap.name = idx;
+          } else if (colMap.matricula === -1 && h.indexOf('matric') !== -1) {
+            colMap.matricula = idx;
+          } else if (colMap.disciplina === -1 && h.indexOf('disciplina') !== -1) {
+            colMap.disciplina = idx;
+          } else if (colMap.turno === -1 && h.indexOf('turno') !== -1) {
+            colMap.turno = idx;
+          } else if (colMap.workload === -1 && (h.indexOf('carga') !== -1 || h.indexOf('horaria') !== -1 || h.indexOf('jornada') !== -1)) {
+            colMap.workload = idx;
+          } else if (colMap.date === -1 && h.indexOf('data') !== -1) {
+            colMap.date = idx;
+          } else if (colMap.start === -1 && (h.indexOf('inicio') !== -1 || h.indexOf('entrada') !== -1)) {
+            colMap.start = idx;
+          } else if (colMap.end === -1 && (h.indexOf('fim') !== -1 || h.indexOf('saida') !== -1 || h.indexOf('termino') !== -1)) {
+            colMap.end = idx;
+          } else if (colMap.obs === -1 && h.indexOf('observ') !== -1) {
+            colMap.obs = idx;
+          }
+        });
+
+        if (colMap.name === -1) {
+          showToast('Coluna "Nome do Professor" não encontrada no cabeçalho do CSV.', 'error');
+          return;
+        }
+
+        var createdCount = 0;
+        var updatedCount = 0;
+        var logsAdded = 0;
+        var lastTouchedTeacherId = null;
+
+        for (var i = 1; i < rawLines.length; i++) {
+          var cols = parseCsvLine(rawLines[i], delimiter);
+          var rawName = (cols[colMap.name] || '').trim().toUpperCase();
+          if (!rawName) continue;
+
+          var rawMat = colMap.matricula >= 0 ? (cols[colMap.matricula] || '').trim() : '';
+          var rawWork = colMap.workload >= 0 ? (cols[colMap.workload] || '').replace(',', '.').replace(/[^\d.]/g, '') : '';
+          var parsedWork = rawWork ? Number(rawWork) : NaN;
+
+          var teacher = state.teachers.find(function (t) {
+            return t.name === rawName || (rawMat && t.matricula && t.matricula === rawMat);
+          });
+
+          if (!teacher) {
+            teacher = {
+              id: makeId('prof'),
+              name: rawName,
+              matricula: rawMat,
+              weeklyWorkload: !isNaN(parsedWork) && parsedWork > 0 ? parsedWork : 30,
+              customWeeklyLessons: null,
+              months: emptyMonthsObject()
+            };
+            state.teachers.push(teacher);
+            createdCount++;
+          } else {
+            if (rawMat && !teacher.matricula) teacher.matricula = rawMat;
+            if (!isNaN(parsedWork) && parsedWork > 0) {
+              teacher.weeklyWorkload = parsedWork;
+              teacher.customWeeklyLessons = null;
+            }
+            updatedCount++;
+          }
+
+          lastTouchedTeacherId = teacher.id;
+
+          // Se a linha trouxer Data, Hora Início e Hora Fim válidos, registra na folha mensal
+          if (colMap.date >= 0 && colMap.start >= 0 && colMap.end >= 0) {
+            var parsedDate = parseDateCell(cols[colMap.date]);
+            var startT = normalizeTimeCell(cols[colMap.start]);
+            var endT = normalizeTimeCell(cols[colMap.end]);
+
+            if (parsedDate && startT && endT) {
+              var durMin = parseTimeMinutes(endT) - parseTimeMinutes(startT);
+              if (durMin > 0) {
+                var monthArr = teacher.months[parsedDate.monthIndex] || [];
+                var alreadyExists = monthArr.some(function (entry) {
+                  return entry.day === parsedDate.day && entry.start === startT && entry.end === endT;
+                });
+                if (!alreadyExists) {
+                  monthArr.push({
+                    id: makeId('reg'),
+                    day: parsedDate.day,
+                    start: startT,
+                    end: endT
+                  });
+                  teacher.months[parsedDate.monthIndex] = monthArr;
+                  logsAdded++;
+                }
+              }
+            }
+          }
+        }
+
+        if (createdCount === 0 && updatedCount === 0) {
+          showToast('Nenhum registro válido de professor foi encontrado na planilha.', 'error');
+          return;
+        }
+
+        if (lastTouchedTeacherId) {
+          state.selectedTeacherId = lastTouchedTeacherId;
+        }
+
+        saveState();
+        renderAll();
+
+        var summaryParts = [];
+        if (createdCount > 0) summaryParts.push(createdCount + ' novo(s)');
+        if (updatedCount > 0) summaryParts.push(updatedCount + ' atualizado(s)');
+        if (logsAdded > 0) summaryParts.push(logsAdded + ' horário(s) lançado(s)');
+
+        showToast('Importação concluída: ' + summaryParts.join(', ') + '!', 'success');
+      }
+
+      // Modais
+      function openTeacherModal(editMode) {
+        var modal = document.getElementById('teacherModal');
+        var teacher = getActiveTeacher();
+        editingTeacherId = editMode ? teacher.id : null;
+
+        document.getElementById('teacherModalTitle').textContent = editMode
+          ? 'Editar Cadastro do Professor'
+          : 'Cadastrar Novo Professor';
+        document.getElementById('modalTeacherName').value = editMode ? teacher.name : '';
+        document.getElementById('modalTeacherMatricula').value = editMode ? teacher.matricula : '';
+        document.getElementById('modalTeacherWorkload').value = editMode ? String(teacher.weeklyWorkload) : '30';
+        document.getElementById('modalCustomLessons').value =
+          editMode && teacher.customWeeklyLessons !== null ? String(teacher.customWeeklyLessons) : '';
+
+        modal.classList.remove('hidden');
+        document.getElementById('modalTeacherName').focus();
+      }
+
+      function closeTeacherModal() {
+        document.getElementById('teacherModal').classList.add('hidden');
+        editingTeacherId = null;
+      }
+
+      function updateCalendarModalSummary() {
+        var inputs = document.querySelectorAll('#calendarGrid12 input[data-cal-month]');
+        var sum = 0;
+        inputs.forEach(function (inp) {
+          sum += Math.max(0, Number(inp.value) || 0);
+        });
+        document.getElementById('calendarAnnualSummary').textContent =
+          'Total anual: ' + formatBR(sum, 1) + ' semanas letivas';
+      }
+
+      function openCalendarModal() {
+        var grid = document.getElementById('calendarGrid12');
+        grid.innerHTML = MONTHS.map(function (m) {
+          var val = state.config.monthlyWeeks[m.index];
+          return (
+            '<div class="cal-month-item">' +
+            '<label for="cal_m_' +
+            m.index +
+            '" class="field-label">' +
+            m.short +
+            ' — ' +
+            m.name +
+            '</label>' +
+            '<input type="number" id="cal_m_' +
+            m.index +
+            '" data-cal-month="' +
+            m.index +
+            '" step="0.5" min="0" max="6" value="' +
+            val +
+            '" class="tabular" style="font-weight: 800; text-align: center;" />' +
+            '</div>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('input').forEach(function (inp) {
+          inp.addEventListener('input', updateCalendarModalSummary);
+        });
+        updateCalendarModalSummary();
+        document.getElementById('calendarModal').classList.remove('hidden');
+      }
+
+      function closeCalendarModal() {
+        document.getElementById('calendarModal').classList.add('hidden');
+      }
+
+      function openConfirmDialog(title, msg, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = msg;
+        confirmActionCallback = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirmDialog() {
+        document.getElementById('confirmModal').classList.add('hidden');
+        confirmActionCallback = null;
+      }
+
+      function bindEvents() {
+        // Parâmetros da Escola
+        document.getElementById('cfgYear').addEventListener('change', function (e) {
+          state.config.year = Number(e.target.value) || 2026;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('cfgLessonDuration').addEventListener('change', function (e) {
+          state.config.lessonDurationMin = Number(e.target.value) || 50;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('cfgActivityPercent').addEventListener('change', function (e) {
+          state.config.activityPercent = Number(e.target.value) || 33.3333;
+          saveState();
+          renderAll();
+        });
+
+        // Salvamento em Pasta / Backup
+        document.getElementById('btnChooseFolder').addEventListener('click', handleChooseFolder);
+        document.getElementById('btnSaveNow').addEventListener('click', handleSaveNow);
+        document.getElementById('btnOpenBackup').addEventListener('click', function () {
+          var inp = document.getElementById('backupFileInput');
+          inp.value = '';
+          inp.click();
+        });
+
+        document.getElementById('backupFileInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              restoreFromJson(parsed);
+            } catch (err) {
+              showToast('Erro ao ler o arquivo JSON selecionado.', 'error');
+            }
+          };
+          reader.readAsText(file, 'UTF-8');
+        });
+
+        // Gerenciamento de Professor
+        document.getElementById('teacherSelect').addEventListener('change', function (e) {
+          state.selectedTeacherId = e.target.value;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('quickWorkloadSelect').addEventListener('change', function (e) {
+          var teacher = getActiveTeacher();
+          teacher.weeklyWorkload = Number(e.target.value) || 30;
+          teacher.customWeeklyLessons = null;
+          saveState();
+          renderAll();
+          showToast('Carga horária atualizada para ' + teacher.weeklyWorkload + 'h/sem.', 'success');
+        });
+
+        document.getElementById('btnNewTeacher').addEventListener('click', function () {
+          openTeacherModal(false);
+        });
+
+        document.getElementById('btnEditTeacher').addEventListener('click', function () {
+          openTeacherModal(true);
+        });
+
+        document.getElementById('btnRemoveTeacher').addEventListener('click', function () {
+          if (state.teachers.length <= 1) {
+            showToast('É necessário manter pelo menos um professor cadastrado.', 'error');
+            return;
+          }
+          var teacher = getActiveTeacher();
+          openConfirmDialog(
+            'Remover Professor',
+            'Deseja remover "' + teacher.name + '" e todas as suas 12 folhas de registro?',
+            function () {
+              state.teachers = state.teachers.filter(function (t) {
+                return t.id !== teacher.id;
+              });
+              state.selectedTeacherId = state.teachers[0].id;
+              saveState();
+              renderAll();
+              showToast('Professor removido com sucesso.', 'success');
+            }
+          );
+        });
+
+        document.getElementById('btnCloseTeacherModal').addEventListener('click', closeTeacherModal);
+        document.getElementById('btnCancelTeacherModal').addEventListener('click', closeTeacherModal);
+        document.getElementById('teacherForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nameVal = document.getElementById('modalTeacherName').value.trim().toUpperCase();
+          if (!nameVal) return;
+          var matVal = document.getElementById('modalTeacherMatricula').value.trim();
+          var workVal = Number(document.getElementById('modalTeacherWorkload').value) || 30;
+          var customRaw = document.getElementById('modalCustomLessons').value.trim();
+          var customVal = customRaw !== '' ? Number(customRaw) : null;
+
+          if (editingTeacherId) {
+            var existing = state.teachers.find(function (t) {
+              return t.id === editingTeacherId;
+            });
+            if (existing) {
+              existing.name = nameVal;
+              existing.matricula = matVal;
+              existing.weeklyWorkload = workVal;
+              existing.customWeeklyLessons = customVal;
+            }
+            showToast('Dados do professor atualizados!', 'success');
+          } else {
+            var newId = makeId('prof');
+            state.teachers.push({
+              id: newId,
+              name: nameVal,
+              matricula: matVal,
+              weeklyWorkload: workVal,
+              customWeeklyLessons: customVal,
+              months: emptyMonthsObject()
+            });
+            state.selectedTeacherId = newId;
+            showToast('Professor "' + nameVal + '" cadastrado!', 'success');
+          }
+
+          closeTeacherModal();
+          saveState();
+          renderAll();
+        });
+
+        // Controle Rápido de Semanas Letivas do Mês
+        function setActiveMonthWeeks(val) {
+          if (state.activeTab === 'ANNUAL') return;
+          var mIdx = Number(state.activeTab);
+          var clamped = Math.max(0, Math.min(6, Math.round(Number(val) * 10) / 10));
+          state.config.monthlyWeeks[mIdx] = clamped;
+          saveState();
+          renderAll();
+        }
+
+        document.getElementById('btnWeeksMinus').addEventListener('click', function () {
+          var cur = Number(document.getElementById('inputMonthWeeks').value) || 0;
+          setActiveMonthWeeks(cur - 0.5);
+        });
+
+        document.getElementById('btnWeeksPlus').addEventListener('click', function () {
+          var cur = Number(document.getElementById('inputMonthWeeks').value) || 0;
+          setActiveMonthWeeks(cur + 0.5);
+        });
+
+        document.getElementById('inputMonthWeeks').addEventListener('change', function (e) {
+          setActiveMonthWeeks(e.target.value);
+        });
+
+        document.querySelectorAll('[data-preset-weeks]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setActiveMonthWeeks(btn.getAttribute('data-preset-weeks'));
+          });
+        });
+
+        // Modal de Calendário (12 Meses)
+        document.getElementById('btnOpenCalendarModal').addEventListener('click', openCalendarModal);
+        document.getElementById('btnCloseCalendarModal').addEventListener('click', closeCalendarModal);
+        document.getElementById('btnCancelCalendarModal').addEventListener('click', closeCalendarModal);
+
+        document.getElementById('btnCalPresetRecess').addEventListener('click', function () {
+          var defaults = createDefaultMonthlyWeeks();
+          defaults.forEach(function (val, idx) {
+            var inp = document.getElementById('cal_m_' + idx);
+            if (inp) inp.value = String(val);
+          });
+          updateCalendarModalSummary();
+        });
+
+        document.getElementById('btnCalPreset45').addEventListener('click', function () {
+          for (var i = 0; i < 12; i++) {
+            var inp = document.getElementById('cal_m_' + i);
+            if (inp) inp.value = '4.5';
+          }
+          updateCalendarModalSummary();
+        });
+
+        document.getElementById('btnCalPreset40').addEventListener('click', function () {
+          for (var i = 0; i < 12; i++) {
+            var inp = document.getElementById('cal_m_' + i);
+            if (inp) inp.value = '4';
+          }
+          updateCalendarModalSummary();
+        });
+
+        document.getElementById('calendarForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          for (var i = 0; i < 12; i++) {
+            var inp = document.getElementById('cal_m_' + i);
+            if (inp) {
+              state.config.monthlyWeeks[i] = Math.max(0, Math.min(6, Number(inp.value) || 0));
+            }
+          }
+          closeCalendarModal();
+          saveState();
+          renderAll();
+          showToast('Calendário letivo dos 12 meses atualizado!', 'success');
+        });
+
+        // Botões Táteis de Dia
+        function adjustDay(delta) {
+          var mIdx = state.activeTab === 'ANNUAL' ? 0 : Number(state.activeTab);
+          var maxDays = getDaysInMonth(state.config.year, mIdx);
+          var inp = document.getElementById('inputDay');
+          var next = (Number(inp.value) || 1) + delta;
+          if (next < 1) next = maxDays;
+          if (next > maxDays) next = 1;
+          inp.value = String(next);
+          updateDayAndPreview();
+        }
+
+        document.getElementById('btnDayMinus').addEventListener('click', function () {
+          adjustDay(-1);
+        });
+        document.getElementById('btnDayPlus').addEventListener('click', function () {
+          adjustDay(1);
+        });
+        document.getElementById('btnDayPlus7').addEventListener('click', function () {
+          adjustDay(7);
+        });
+        document.getElementById('inputDay').addEventListener('input', updateDayAndPreview);
+
+        // Botões Táteis de Horário (+1h, -1h, +5m, -5m, +1m, -1m)
+        document.querySelectorAll('[data-target][data-delta]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-target');
+            var delta = Number(btn.getAttribute('data-delta')) || 0;
+            var inp = document.getElementById(target === 'start' ? 'inputStartTime' : 'inputEndTime');
+            var curMin = parseTimeMinutes(inp.value);
+            inp.value = minutesToTime(curMin + delta);
+            updateDayAndPreview();
+          });
+        });
+
+        // Atalhos de Turno Rápido
+        document.querySelectorAll('[data-start-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var preset = btn.getAttribute('data-start-preset');
+            document.getElementById('inputStartTime').value = preset;
+            var lessonDur = Number(state.config.lessonDurationMin) || 50;
+            var startMin = parseTimeMinutes(preset);
+            document.getElementById('inputEndTime').value = minutesToTime(startMin + lessonDur * 3);
+            updateDayAndPreview();
+          });
+        });
+
+        // Atalhos de Duração em Aulas (+1 a +4 aulas)
+        document.querySelectorAll('[data-lessons-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var count = Number(btn.getAttribute('data-lessons-preset')) || 1;
+            var lessonDur = Number(state.config.lessonDurationMin) || 50;
+            var startMin = parseTimeMinutes(document.getElementById('inputStartTime').value);
+            document.getElementById('inputEndTime').value = minutesToTime(startMin + count * lessonDur);
+            updateDayAndPreview();
+          });
+        });
+
+        document.getElementById('inputStartTime').addEventListener('input', updateDayAndPreview);
+        document.getElementById('inputEndTime').addEventListener('input', updateDayAndPreview);
+
+        // Registro de Aula-Atividade (Botão e Tecla Enter)
+        document.getElementById('btnRegisterEntry').addEventListener('click', registerCurrentSession);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            var tModalOpen = !document.getElementById('teacherModal').classList.contains('hidden');
+            var cModalOpen = !document.getElementById('calendarModal').classList.contains('hidden');
+            var confModalOpen = !document.getElementById('confirmModal').classList.contains('hidden');
+            if (tModalOpen || cModalOpen || confModalOpen) return;
+
+            var tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'BUTTON' || tag === 'SELECT') return;
+
+            if (state.activeTab !== 'ANNUAL') {
+              e.preventDefault();
+              registerCurrentSession();
+            }
+          }
+        });
+
+        // Impressão A4 e Exportação CSV
+        document.getElementById('btnPrintMonth').addEventListener('click', function () {
+          renderAll();
+          window.print();
+        });
+
+        document.getElementById('btnPrintAnnual').addEventListener('click', function () {
+          renderAll();
+          window.print();
+        });
+
+        document.getElementById('btnExportCsv').addEventListener('click', exportAnnualCsv);
+
+        // Modelo CSV e Importação de Professores
+        document.getElementById('btnDownloadTeacherTemplate').addEventListener('click', downloadTeacherImportTemplate);
+        document.getElementById('btnImportTeachersCsv').addEventListener('click', function () {
+          var inp = document.getElementById('csvTeacherFileInput');
+          inp.value = '';
+          inp.click();
+        });
+
+        document.getElementById('csvTeacherFileInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var buffer = ev.target.result;
+            var text = '';
+            try {
+              var utf8Decoder = new TextDecoder('utf-8', { fatal: true });
+              text = utf8Decoder.decode(buffer);
+            } catch (err) {
+              var win1252Decoder = new TextDecoder('windows-1252');
+              text = win1252Decoder.decode(buffer);
+            }
+            importTeachersFromCsvText(text);
+          };
+          reader.readAsArrayBuffer(file);
+        });
+
+        // Modal de Confirmação
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', closeConfirmDialog);
+        document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirmDialog);
+        document.getElementById('btnConfirmProceed').addEventListener('click', function () {
+          if (typeof confirmActionCallback === 'function') {
+            confirmActionCallback();
+          }
+          closeConfirmDialog();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
